@@ -5,6 +5,7 @@ import (
 	mathrand "math/rand"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
@@ -257,8 +258,8 @@ func (sr *StringsRegistry) Join(sep string, value any) string {
 	return strings.Join(helpers.StrSlice(value), sep)
 }
 
-// Trunc truncates 's' to a maximum length 'count'. If 'count' is negative, it removes
-// '-count' characters from the beginning of the string.
+// Trunc keeps the first count runes of value, or the last -count runes
+// when count is negative.
 //
 // Parameters:
 //
@@ -274,16 +275,22 @@ func (sr *StringsRegistry) Join(sep string, value any) string {
 //
 // [Sprout Documentation: trunc]: https://docs.atom.codes/sprout/registries/strings#trunc
 func (sr *StringsRegistry) Trunc(count int, value string) string {
-	length := len(value)
-
-	if count < 0 && length+count > 0 {
-		return value[length+count:]
+	if count < 0 {
+		start := len(value)
+		for count < 0 && start > 0 {
+			_, size := utf8.DecodeLastRuneInString(value[:start])
+			start -= size
+			count++
+		}
+		return value[start:]
 	}
 
-	if count >= 0 && length > count {
-		return value[:count]
+	for i := range value {
+		if count == 0 {
+			return value[:i]
+		}
+		count--
 	}
-
 	return value
 }
 

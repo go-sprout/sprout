@@ -216,7 +216,7 @@ The function concatenates elements of a slice into a single string, with each el
 
 ### <mark style="color:purple;">trunc</mark>
 
-The function truncates the provided string to a maximum specified length. If the length is negative, it removes the specified number of characters from the beginning of the string.
+The function counts Unicode code points. A positive count keeps characters from the beginning of the string, and a negative count keeps characters from the end.
 
 <table data-header-hidden><thead><tr><th width="164">Name</th><th>Value</th></tr></thead><tbody><tr><td>Signature</td><td><pre class="language-go"><code class="lang-go">Trunc(count int, str string) string
 </code></pre></td></tr></tbody></table>
@@ -226,6 +226,7 @@ The function truncates the provided string to a maximum specified length. If the
 ```go
 {{ "Hello World" | trunc 5 }} // Output: Hello
 {{ "Hello World" | trunc -5 }} // Output: World
+{{ "Əli" | trunc 1 }} // Output: Ə
 ```
 {% endtab %}
 {% endtabs %}
