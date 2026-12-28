@@ -64,6 +64,8 @@ The function rounds a number to a specified precision, allowing control over the
 {% tab title="Template Example" %}
 ```go
 {{ round 3.746 2 }} // Output: 3.75
+{{ round -3.1 0 }} // Output: -3
+{{ round -3.5 0 }} // Output: -4
 {{ round 3.746 2 0.5 }} // Output: 3.75
 {{ round "123.5555" 3 }} // Output: 123.556
 {{ round 123.49999999 0 }} // Output: 123

@@ -86,12 +86,15 @@ func (nr *NumericRegistry) Round(value any, poww int, roundOpts ...float64) (flo
 		return 0.0, sprout.NewErrConvertFailed("float64", value, err)
 	}
 
-	digit := float64(float * pow)
-	_, div := math.Modf(digit)
-	if div >= roundOn {
-		return math.Ceil(digit) / pow, nil
+	digit := float * pow
+	whole, fraction := math.Modf(digit)
+	if math.Abs(fraction) >= roundOn && fraction != 0 {
+		whole += math.Copysign(1, fraction)
 	}
-	return math.Floor(digit) / pow, nil
+	if whole == 0 {
+		return 0, nil
+	}
+	return whole / pow, nil
 }
 
 // Add performs addition on a slice of values.
