@@ -158,6 +158,9 @@ func TestTrunc(t *testing.T) {
 	tc := []pesticide.TestCase{
 		{Name: "TestEmpty", Input: `{{ "" | trunc 3 }}`, ExpectedOutput: ""},
 		{Name: "TestTruncate", Input: `{{ "foooooo" | trunc 3 }}`, ExpectedOutput: "foo"},
+		{Name: "UnicodePrefix", Input: `{{ "Əli" | trunc 1 }}`, ExpectedOutput: "Ə"},
+		{Name: "UnicodeSuffix", Input: `{{ "Go🌍" | trunc -1 }}`, ExpectedOutput: "🌍"},
+		{Name: "FullUnicodeSuffix", Input: `{{ "世界" | trunc -2 }}`, ExpectedOutput: "世界"},
 		{Name: "TestNegativeTruncate", Input: `{{ "foobar" | trunc -3 }}`, ExpectedOutput: "bar"},
 		{Name: "TestNegativeLargeTruncate", Input: `{{ "foobar" | trunc -999 }}`, ExpectedOutput: "foobar"},
 		{Name: "TestZeroTruncate", Input: `{{ "foobar" | trunc 0 }}`, ExpectedOutput: ""},
