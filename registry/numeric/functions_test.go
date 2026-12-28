@@ -46,6 +46,11 @@ func TestCeil(t *testing.T) {
 func TestRound(t *testing.T) {
 	tc := []pesticide.TestCase{
 		{Input: `{{ round 3.746 2 }}`, ExpectedOutput: "3.75"},
+		{Input: `{{ round -3.1 0 }}`, ExpectedOutput: "-3"},
+		{Input: `{{ round -3.5 0 }}`, ExpectedOutput: "-4"},
+		{Input: `{{ round -3.25 1 0.6 }}`, ExpectedOutput: "-3.2"},
+		{Input: `{{ round -3.25 1 0.4 }}`, ExpectedOutput: "-3.3"},
+		{Input: `{{ round -0.1 0 }}`, ExpectedOutput: "0"},
 		{Input: `{{ round 3.746 2 0.5 }}`, ExpectedOutput: "3.75"},
 		{Input: `{{ round 123.5555 3 }}`, ExpectedOutput: "123.556"},
 		{Input: `{{ round "123.5555" 3 }}`, ExpectedOutput: "123.556"},
